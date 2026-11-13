@@ -1239,7 +1239,7 @@ const cookies = req => Object.fromEntries((req.headers.cookie || '').split(';').
 const b64 = s => Buffer.from(s).toString('base64url');
 
 function startWeb(bot) {
-  const secret = store.settings.secret(), PORT = Number(process.env.DASHBOARD_PORT || process.env.PORT) || 3000, PUBLIC = (process.env.PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/$/, ''), secure = PUBLIC.startsWith('https');
+  const secret = store.settings.secret(), PORT = Number(process.env.DASHBOARD_PORT || process.env.PORT) || 3000, PUBLIC = (/^https?:\/\//i.test(process.env.PUBLIC_URL || '') ? process.env.PUBLIC_URL : process.env.PUBLIC_URL ? `https://${process.env.PUBLIC_URL}` : `http://localhost:${PORT}`).replace(/\/$/, ''), secure = PUBLIC.startsWith('https');
   const sign = p => crypto.createHmac('sha256', secret).update(p).digest('base64url'), makeSession = u => { const p = b64(JSON.stringify({ ...u, exp: Date.now() + 7 * 864e5 })); return `${p}.${sign(p)}`; };
   const session = req => { const c = cookies(req).tsid; if (!c) return null; const [p, s] = c.split('.'); if (!p || !s) return null; const a = Buffer.from(sign(p)), b = Buffer.from(s); if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null; try { const u = JSON.parse(Buffer.from(p, 'base64url').toString()); return u.exp > Date.now() ? u : null; } catch { return null; } };
   const setCookie = (res, name, val, maxAge) => res.setHeader('Set-Cookie', [...[].concat(res.getHeader('Set-Cookie') || []), `${name}=${encodeURIComponent(val)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure ? '; Secure' : ''}`]);
