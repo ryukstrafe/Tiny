@@ -1,0 +1,20 @@
+COMBINED BOT PACKAGE
+
+This package combines:
+- Existing Dynasty SMP bot project files from dynastysmp-bot-fixed.zip
+- The separately supplied newer index.js, installed as bot/index.js
+- The separately supplied standalone ticket.js, installed as bot/ticket.js
+
+The newer index.js is configured to skip the legacy bot/commands/ticket.js command module
+and attach bot/ticket.js instead, preventing the two ticket command systems from clashing.
+
+The original bot/commands/ticket.js and bot/lib/tickets.js are preserved in the package
+for source compatibility/reference, but the updated index does not load the legacy
+commands/ticket.js module.
+
+Note: The newer index.js optionally loads greet.js and website.js. Those files were not
+present in the supplied Dynasty ZIP, so those optional modules will not load until their
+source files are supplied. The ticket system itself is included.
+
+No .env secrets are included. Configure TOKEN / DISCORD_TOKEN and other required
+variables using the supplied .env.example and the ticket.js header documentation.
