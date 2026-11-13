@@ -6,7 +6,7 @@ const data = new S().setName('theme').setDescription('Customize branding and emo
   .addSubcommand(s => s.setName('view').setDescription('Show the current theme'))
   .addSubcommand(s => s.setName('brand').setDescription('Set the brand name shown in menus').addStringOption(o => o.setName('name').setDescription('Brand name (max 40) or "reset"').setRequired(true).setMaxLength(40)))
   .addSubcommand(s => s.setName('bar').setDescription('Show a coloured side bar on cards (default: off = clean, bar-less)').addStringOption(o => o.setName('state').setDescription('on or off').setRequired(true).addChoices({ name: 'on', value: 'on' }, { name: 'off', value: 'off' })))
-  .addSubcommand(s => s.setName('accent').setDescription('Accent colour used when the bar is on').addStringOption(o => o.setName('color').setDescription(COLOR_HELP).setRequired(true)))
+  .addSubcommand(s => s.setName('accent').setDescription('Accent colour used when the bar is on').addStringOption(o => o.setName('color').setDescription('Color name (red, blue...), hex like #ff0000, or none').setRequired(true)))
   .addSubcommand(s => s.setName('emoji').setDescription('Set an emoji for a UI slot (unicode or <:name:id> from a server I am in)')
     .addStringOption(o => o.setName('slot').setDescription('Slot').setRequired(true).addChoices(...KEYS.slice(0, 25).map(k => ({ name: k, value: k })))).addStringOption(o => o.setName('emoji').setDescription('Emoji, or "reset"').setRequired(true)));
 module.exports = { data, perm: P.ManageGuild, async run(ctx) {
