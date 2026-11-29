@@ -108,6 +108,8 @@ client.on('messageCreate', async m => {
     await execute(cmd, ctx);
   } catch (e) { console.error(e); m.reply('❌ Something went wrong.').catch(() => { }); }
 });
+// Status command (/status setup, Minecraft queries). Bot still boots if status.js is missing.
+try { require('./status').attach(client); } catch (e) { console.error('⚠️ status.js failed to load:', e); }
 process.on('unhandledRejection', e => console.error('[unhandledRejection]', e));
 process.on('uncaughtException', e => console.error('[uncaughtException]', e));
 let stopping = false;
