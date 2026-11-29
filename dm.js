@@ -185,16 +185,7 @@ function buildPayload(t, vars, s, { guildId = null, optOut = true } = {}) {
     if (b.emoji) { const ce = theme.toComponentEmoji(b.emoji); if (ce.id && CLIENT?.emojis?.cache && !CLIENT.emojis.cache.has(ce.id)) warnings.push(`emoji ${b.emoji} is not usable by the bot, button sent without it`); else emoji = ce; }
     if (!label && !emoji) { warnings.push('a button had no label or emoji after variables were filled in and was skipped'); continue; }
     btns.push({ type: 2, style: 5, url, ...(label ? { label } : {}), ...(emoji ? { emoji } : {}) });
-  }
-  const rows = []; for (let n = 0; n < btns.length && rows.length < LIMITS.rows; n += LIMITS.perRow) rows.push({ type: 1, components: btns.slice(n, n + LIMITS.perRow) });
-  if (optOut && s.privacy.optOutButton && guildId) {
-    const ob = { type: 2, style: 2, custom_id: `dm:optout:${guildId}` };
-    if (rows.length && rows.at(-1).components.length < LIMITS.perRow) rows.at(-1).components.push(ob); else if (rows.length < LIMITS.rows) rows.push({ type: 1, components: [ob] }); else warnings.push('no room left for the opt-out button');
-  }
-  if (rows.length) payload.components = rows;
-  if (!payload.content && !payload.embeds) errors.push('The message is empty after variables were filled in');
-  return { payload, warnings, errors };
-}
+
 
 // ───────────────────────── template storage + versioned config ─────────────────────────
 const readTemplate = (g, id) => { const r = q('SELECT data FROM dm_templates WHERE guild=? AND id=?').get(g, id); if (!r) return null; try { return JSON.parse(r.data); } catch { return null; } };
