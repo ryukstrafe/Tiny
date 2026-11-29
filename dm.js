@@ -187,8 +187,7 @@ function buildPayload(t, vars, s, { guildId = null, optOut = true } = {}) {
     btns.push({ type: 2, style: 5, url, ...(label ? { label } : {}), ...(emoji ? { emoji } : {}) });
   }
   const rows = []; for (let n = 0; n < btns.length && rows.length < LIMITS.rows; n += LIMITS.perRow) rows.push({ type: 1, components: btns.slice(n, n + LIMITS.perRow) });
-  if (optOut && s.privacy.optOutButton && guildId) {
-    const ob = { type: 2, style: 2, label: 'Stop these DMs', custom_id: `dm:optout:${guildId}` };
+  if (optOut && s.privacy.optOutButton && guildId) 
     if (rows.length && rows.at(-1).components.length < LIMITS.perRow) rows.at(-1).components.push(ob); else if (rows.length < LIMITS.rows) rows.push({ type: 1, components: [ob] }); else warnings.push('no room left for the opt-out button');
   }
   if (rows.length) payload.components = rows;
